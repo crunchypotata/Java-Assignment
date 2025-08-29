@@ -11,13 +11,13 @@ public class LibraryMenu {
 
     public void displayMenu() {
         while (true) {
-            System.out.println("\n==== Меню ====");
-            System.out.println("\n1. Добавить книгу");
-            System.out.println("2. Посмотреть все книги");
-            System.out.println("3. Найти книгу по Id");
-            System.out.println("4. Удалить книгу");
-            System.out.println("5. Выход");
-            System.out.print("\nВведите номер выбранного действия: ");
+            System.out.println("\n==== Menu ====");
+            System.out.println("\n1. Add book");
+            System.out.println("2. View all books");
+            System.out.println("3. Find book by Id");
+            System.out.println("4. Delete book");
+            System.out.println("5. Exit");
+            System.out.print("\nYou choice: ");
 
             String line = scanner.nextLine().trim();
             if (line.isEmpty()) continue;
@@ -28,26 +28,26 @@ public class LibraryMenu {
                 case "3" -> getByIdFlow();
                 case "4" -> removeFlow();
                 case "5" -> {
-                    System.out.println("Выход из программы...");
+                    System.out.println("Exiting...");
                     return;
                 }
-                default -> System.out.println("Некорректное значение.Выберите число от 1 до 5");
+                default -> System.out.println("Invalid value. Please select a number from 1 to 5");
             }
         }
     }
 
     private void addBookFlow() {
-        System.out.print("Введите название книги: ");
+        System.out.print("Name of book: ");
         String title = scanner.nextLine().trim();
-        System.out.print("Введите автора книги: ");
+        System.out.print("Autor the book: ");
         String author = scanner.nextLine().trim();
 
         Book newBook = library.addBook(title, author);
-        System.out.println("Книга добавлена. " + newBook);
+        System.out.println("Book added. " + newBook);
     }
     private void listBooksFlow() {
         if (library.isEmpty()) {
-            System.out.println("В библиотеке нет книг.");
+            System.out.println("There is any book.");
             return;
         }
         List<Book> books = library.getAllBooks();
@@ -57,21 +57,21 @@ public class LibraryMenu {
     }
 
     private void getByIdFlow() {
-        Integer id = readInt("Введите Id книги: ");
+        Integer id = readInt("Book Id: ");
         if (id == null) return;
-        Book b = library.getBookById(id);
-        if (b == null) System.out.println("Книга с таким Id не найдена.");
-        else System.out.println("Найдена: " + b);
+        Book newBook1 = library.getBookById(id);
+        if (newBook1 == null) System.out.println("Book not found.");
+        else System.out.println("Found: " + newBook1);
     }
 
     private void removeFlow() {
-        Integer id = readInt("Введите Id книги для удаления: ");
+        Integer id = readInt("Ender Id for deleting: ");
         if (id == null) return;
         boolean removed = library.removeBook(id);
         if (removed) {
-            System.out.println("Книга удалена.");
+            System.out.println("The book removed.");
         } else {
-            System.out.println("Книга с таким Id не найдена.");
+            System.out.println("Book with this Id not found.");
         }
     }
 
@@ -81,7 +81,7 @@ public class LibraryMenu {
         try {
             return Integer.parseInt(s);
         } catch (NumberFormatException e) {
-            System.out.println("Ошибка ввода: нужно число.");
+            System.out.println("Input error: need a number.");
             return null;
         }
     }

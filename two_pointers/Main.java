@@ -7,7 +7,7 @@ public class Main {
 
         int length = removeDuplicates(nums);
 
-        System.out.print("Результат: [");
+        System.out.print("Result: [");
         for (int i = 0; i < length; i++) {
             System.out.print(nums[i]);
             if (i < length - 1) System.out.print(", ");
