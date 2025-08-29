@@ -6,7 +6,7 @@ public class Main {
         int[] nums = {1, 2, 5, 6, 7, 8};
 
         Scanner input = new Scanner(System.in);
-        System.out.print("Целевая сумма: ");
+        System.out.print("Sum: ");
         int sum = input.nextInt();
 
         input.close();
@@ -18,7 +18,7 @@ public class Main {
         while (left < right) {
             int currentSum = nums[left] + nums[right];
             if (currentSum == sum) {
-                System.out.println("Числа, дающие в сумме " + sum + ": " + nums[left] + " и " + nums[right]);
+                System.out.println("Numbers that add up to " + sum + ": " + nums[left] + " и " + nums[right]);
                 return;
             } else if (currentSum < sum) {
                 left++;
@@ -27,7 +27,7 @@ public class Main {
             }
         }
 
-        System.out.println("Нет двух чисел, дающих в сумме " + sum);
+        System.out.println("There are no two numbers that add up to " + sum);
 
     }
 }

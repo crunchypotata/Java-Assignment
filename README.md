@@ -1,19 +1,19 @@
 # Java-Assignment
 
-## Содержит 4 задания на Java:
+## Contains 4 Java tasks:
 
 ### 1. Word_counter
-Подсчёт слов, встречающихся N раз <br>
+Counting words that occur N times <br>
 📂 [word_counter](./word_counter)
 
 ### 2. Two_sums 
-Поиск пары чисел с целевой суммой <br>
+Finding a pair of numbers with a target sum <br>
 📂 [two_sums](./two_sums)
 
 ### 3. Library
-Мини-библиотека. Консольное приложение (add/list/get/delete) <br>
+Mini-library. Console application (add/list/get/delete) <br>
 📂 [library](./library)
 
 ### 4. Two_pointers 
-Удаление дубликатов и сдвиг влево <br>
+Removing duplicates and shifting left <br>
 📂 [two_pointers](./two_pointers)

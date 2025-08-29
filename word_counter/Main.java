@@ -7,10 +7,10 @@ public class Main {
 
         Scanner input = new Scanner(System.in);
 
-        System.out.print("\nВведите предложение: ");
+        System.out.print("\nEnter a sentence: ");
         String text = input.nextLine();
 
-        System.out.print("Количество совпадений: ");
+        System.out.print("Number of matches: ");
         int n = input.nextInt();
 
         input.close();
@@ -27,13 +27,13 @@ public class Main {
 
         for (Map.Entry<String, Integer> entry : valueCount.entrySet()) {
             if (entry.getValue() == n) {
-                System.out.println("Cлово " + entry.getKey() + " встречается " + n + " раз(а)");
+                System.out.println("Word " + entry.getKey() + " is there " + n + " times");
                 found = true;
             }
         }
 
         if (!found) {
-            System.out.println("Нет слов с количеством повторений " + n);
+            System.out.println("No words with the given frequency " + n);
         }
     }
 }
